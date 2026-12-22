@@ -215,7 +215,7 @@
   },
   "library": {
     "noItems": "尚未添加任何项目……",
-    "hint_emptyLibrary": "选中画布上的项目添加到此处，或从下方的公共素材库中导入。",
+    "hint_emptyLibrary": "选中画布上的项目添加到此处。",
     "hint_emptyPrivateLibrary": "选中画布上的项目添加到此处。",
     "search": {
       "inputPlaceholder": "搜索库",
@@ -315,8 +315,8 @@
     "brave_measure_text_error": {
       "line1": "您似乎正在使用 Brave 浏览器并启用了<bold>积极阻止指纹识别</bold>的设置。",
       "line2": "这可能会破坏绘图中的 <bold>文本元素</bold>。",
-      "line3": "我们强烈建议禁用此设置。您可以按照<link>这些步骤</link>来设置。",
-      "line4": "如果禁用此设置无法修复文本元素的显示，请在 GitHub 上提交一个 <issueLink>issue</issueLink> ，或者在 <discordLink>Discord</discordLink> 上反馈"
+      "line3": "我们强烈建议禁用此设置。",
+      "line4": "如果禁用此设置仍无法修复文本元素的显示，请检查浏览器相关设置。"
     },
     "libraryElementTypeError": {
       "embeddable": "嵌入元素不能添加到素材库。",
@@ -352,7 +352,8 @@
     "bucketfill": "油漆桶填充",
     "hand": "抓手（平移工具）",
     "extraTools": "更多工具",
-    "mermaidToExcalidraw": "Mermaid 至 Excalidraw",
+    "generate": "生成",
+    "mermaidToExcalidraw": "Mermaid 转 SpringDraw",
     "convertElementType": "切换形状种类"
   },
   "bucketfill": {
@@ -678,9 +679,20 @@
     "replacedToast": "内容已替换。按{{shortcut}}撤销"
   },
   "mermaid": {
-    "title": "Mermaid 至 Excalidraw",
+    "title": "Mermaid 转 SpringDraw",
     "button": "插入",
-    "description": "<flowchartLink>流程图</flowchartLink>、<sequenceLink>序列图</sequenceLink>、<classLink>类图</classLink>、<stateLink>状态图</stateLink>、<erdLink>实体关系（ER）图</erdLink>、<ganttLink>甘特图</ganttLink>、<quadrantLink>象限图</quadrantLink>和<timelineLink>时间线图</timelineLink>将被转换为 Excalidraw 元素。其他类型将以图像形式插入。",
+    "description": "流程图、序列图、类图、状态图、实体关系（ER）图、甘特图、象限图和时间线图将被转换为 SpringDraw 元素。其他类型将以图像形式插入。",
+    "templates": {
+      "label": "默认模板",
+      "flowchart": "流程图",
+      "sequence": "序列图",
+      "class": "类图",
+      "state": "状态图",
+      "er": "实体关系（ER）图",
+      "gantt": "甘特图",
+      "quadrant": "象限图",
+      "timeline": "时间线图"
+    },
     "syntax": "Mermaid 语法",
     "preview": "预览",
     "label": "Mermaid",

@@ -7,4 +7,55 @@
       padding-inline: 2.5rem;
     }
   }
+
+  .mermaid-templates {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+
+    &__label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-on-surface);
+      flex-shrink: 0;
+    }
+
+    &__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    &__button {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--border-radius-md);
+      border: 1px solid var(--dialog-border-color);
+      background-color: var(--color-surface-low);
+      color: var(--color-on-surface);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease;
+
+      &:hover {
+        background-color: var(--color-surface-high);
+        border-color: var(--color-primary-hover);
+      }
+
+      &:active {
+        border-color: var(--color-primary-darkest);
+      }
+
+      &.is-active {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-surface-lowest);
+      }
+    }
+  }
 }

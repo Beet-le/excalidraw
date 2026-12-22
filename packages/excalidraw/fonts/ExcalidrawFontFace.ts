@@ -50,12 +50,6 @@ export class ExcalidrawFontFace {
 
   private readonly uri: string;
 
-  private static readonly ASSETS_FALLBACK_URL = `https://esm.sh/${
-    import.meta.env.PKG_NAME
-      ? `${import.meta.env.PKG_NAME}@${import.meta.env.PKG_VERSION}` // is provided during package build
-      : "@excalidraw/excalidraw" // fallback to the latest package version (i.e. for app)
-  }/dist/prod/`;
-
   constructor(
     family: string,
     uri: string,
@@ -240,8 +234,6 @@ export class ExcalidrawFontFace {
     // absolute assets paths, which are found in tests and excalidraw-app build, won't work with base url, so we are stripping initial slash away
     const assetUrl: string = uri.replace(/^\/+/, "");
     const urls: URL[] = [];
-    // no `window` where an export runs headless (i.e. Node) - the bundled
-    // fonts come from the fallback url there
     const assetPath =
       typeof window !== "undefined" ? window.EXCALIDRAW_ASSET_PATH : undefined;
 
@@ -256,8 +248,11 @@ export class ExcalidrawFontFace {
       });
     }
 
-    // fallback url for bundled fonts
-    urls.push(new URL(assetUrl, ExcalidrawFontFace.ASSETS_FALLBACK_URL));
+    // bundled fonts are served from the app itself (no external CDN fallback)
+    if (typeof window !== "undefined" && window.location?.origin) {
+      const normalizedBaseUrl = this.normalizeBaseUrl(window.location.origin);
+      urls.push(new URL(assetUrl, normalizedBaseUrl));
+    }
 
     return urls;
   }

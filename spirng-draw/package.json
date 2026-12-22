@@ -1,0 +1,25 @@
+{
+  "name": "spring-draw",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SpringDraw - cross-platform desktop whiteboard built with Tauri and Excalidraw",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/copy-excalidraw-fonts.mjs && vite",
+    "build": "node scripts/copy-excalidraw-fonts.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "cargo tauri"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "workspace:*",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "@vitejs/plugin-react": "3.1.0",
+    "typescript": "5.9.3",
+    "vite": "5.4.21"
+  }
+}

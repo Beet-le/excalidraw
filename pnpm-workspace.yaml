@@ -1,5 +1,6 @@
 packages:
   - excalidraw-app
+  - spirng-draw
   - packages/*
   - examples/*
 

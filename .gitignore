@@ -25,3 +25,14 @@ dev-dist
 html
 meta*.json
 .claude
+
+# SpringDraw desktop app
+spirng-draw/dist
+spirng-draw/src-tauri/target
+spirng-draw/src-tauri/gen
+spirng-draw/SpringDraw-portable-stage
+spirng-draw/SpringDraw-portable-linux
+spirng-draw/SpringDraw-linux-x64.tar.gz
+spirng-draw/*.deb
+spirng-draw/preview*.png
+spirng-draw/public/fonts

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useState, useRef, useEffect, useDeferredValue } from "react";
 
 import {
@@ -14,7 +15,6 @@ import { useApp } from "../App.context";
 import { ArrowRightIcon } from "../icons";
 import { EditorLocalStorage } from "../../data/EditorLocalStorage";
 import { t } from "../../i18n";
-import Trans from "../Trans";
 
 import { useUIAppState } from "../../context/ui-appState";
 
@@ -34,14 +34,16 @@ import {
   saveMermaidDataToStorage,
   resetPreview,
 } from "./common";
+import {
+  DEFAULT_MERMAID_TEMPLATE,
+  LEGACY_MERMAID_EXAMPLE,
+  MERMAID_TEMPLATES,
+} from "./mermaidTemplates";
 
 import "./MermaidToExcalidraw.scss";
 
 import type { BinaryFiles } from "../../types";
 import type { MermaidToExcalidrawLibProps } from "./types";
-
-const MERMAID_EXAMPLE =
-  "flowchart TD\n A[Christmas] -->|Get money| B(Go shopping)\n B --> C{Let me think}\n C -->|One| D[Laptop]\n C -->|Two| E[iPhone]\n C -->|Three| F[Car]";
 
 const debouncedSaveMermaidDefinition = debounce(saveMermaidDataToStorage, 300);
 const AUTO_FIX_DEBOUNCE_MS = 500;
@@ -66,18 +68,6 @@ const getErrorMessage = (error: unknown): string => {
   return "";
 };
 
-/** a link to the Mermaid syntax docs of a diagram type */
-const mermaidSyntaxLink = (page: string) => (el: React.ReactNode) =>
-  (
-    <a
-      href={`https://mermaid.js.org/syntax/${page}.html`}
-      target="_blank"
-      rel="noreferrer"
-    >
-      {el}
-    </a>
-  );
-
 const MermaidToExcalidraw = ({
   mermaidToExcalidrawLib,
   onRetryLoad,
@@ -87,11 +77,15 @@ const MermaidToExcalidraw = ({
   onRetryLoad?: () => void;
   isActive?: boolean;
 }) => {
-  const [text, setText] = useState(
-    () =>
-      EditorLocalStorage.get<string>(EDITOR_LS_KEYS.MERMAID_TO_EXCALIDRAW) ||
-      MERMAID_EXAMPLE,
-  );
+  const [text, setText] = useState(() => {
+    const saved = EditorLocalStorage.get<string>(
+      EDITOR_LS_KEYS.MERMAID_TO_EXCALIDRAW,
+    );
+    if (!saved || saved.trim() === LEGACY_MERMAID_EXAMPLE.trim()) {
+      return DEFAULT_MERMAID_TEMPLATE;
+    }
+    return saved;
+  });
   const deferredText = useDeferredValue(text);
   const [error, setError] = useState<Error | null>(null);
   const [autoFixCandidate, setAutoFixCandidate] = useState<string | null>(null);
@@ -260,20 +254,41 @@ const MermaidToExcalidraw = ({
     setText(autoFixCandidate);
   };
 
+  const activeTemplateId =
+    MERMAID_TEMPLATES.find(
+      (template) => template.code.trim() === text.trim(),
+    )?.id ?? null;
+
   return (
     <>
-      <div className="ttd-dialog-desc">
-        <Trans
-          i18nKey="mermaid.description"
-          flowchartLink={mermaidSyntaxLink("flowchart")}
-          sequenceLink={mermaidSyntaxLink("sequenceDiagram")}
-          classLink={mermaidSyntaxLink("classDiagram")}
-          stateLink={mermaidSyntaxLink("stateDiagram")}
-          erdLink={mermaidSyntaxLink("entityRelationshipDiagram")}
-          ganttLink={mermaidSyntaxLink("gantt")}
-          quadrantLink={mermaidSyntaxLink("quadrantChart")}
-          timelineLink={mermaidSyntaxLink("timeline")}
-        />
+      <div className="ttd-dialog-desc">{t("mermaid.description")}</div>
+      <div
+        className="mermaid-templates"
+        role="group"
+        aria-label={t("mermaid.templates.label")}
+      >
+        <span className="mermaid-templates__label">
+          {t("mermaid.templates.label")}
+        </span>
+        <div className="mermaid-templates__list">
+          {MERMAID_TEMPLATES.map((template) => {
+            const isActive = activeTemplateId === template.id;
+            return (
+              <button
+                key={template.id}
+                type="button"
+                className={clsx("mermaid-templates__button", {
+                  "is-active": isActive,
+                })}
+                aria-pressed={isActive}
+                data-testid={`mermaid-template-${template.id}`}
+                onClick={() => setText(template.code)}
+              >
+                {t(`mermaid.templates.${template.id}`)}
+              </button>
+            );
+          })}
+        </div>
       </div>
       <TTDDialogPanels>
         <TTDDialogPanel>

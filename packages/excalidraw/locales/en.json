@@ -221,7 +221,7 @@
   },
   "library": {
     "noItems": "No items added yet...",
-    "hint_emptyLibrary": "Select an item on canvas to add it here, or install a library from the public repository, below.",
+    "hint_emptyLibrary": "Select an item on canvas to add it here.",
     "hint_emptyPrivateLibrary": "Select an item on canvas to add it here.",
     "search": {
       "inputPlaceholder": "Search library",
@@ -324,8 +324,8 @@
     "brave_measure_text_error": {
       "line1": "Looks like you are using Brave browser with the <bold>Aggressively Block Fingerprinting</bold> setting enabled.",
       "line2": "This could result in breaking the <bold>Text Elements</bold> in your drawings.",
-      "line3": "We strongly recommend disabling this setting. You can follow <link>these steps</link> on how to do so.",
-      "line4": "If disabling this setting doesn't fix the display of text elements, please open an <issueLink>issue</issueLink> on our GitHub, or write us on <discordLink>Discord</discordLink>"
+      "line3": "We strongly recommend disabling this setting.",
+      "line4": "If disabling this setting doesn't fix the display of text elements, please check your browser settings."
     },
     "libraryElementTypeError": {
       "embeddable": "Embeddable elements cannot be added to the library.",
@@ -361,7 +361,8 @@
     "bucketfill": "Bucket fill",
     "hand": "Hand (panning tool)",
     "extraTools": "More tools",
-    "mermaidToExcalidraw": "Mermaid to Excalidraw",
+    "generate": "Generate",
+    "mermaidToExcalidraw": "Mermaid to SpringDraw",
     "convertElementType": "Toggle shape type"
   },
   "bucketfill": {
@@ -725,9 +726,20 @@
     "replacedToast": "Content replaced. {{shortcut}} to undo"
   },
   "mermaid": {
-    "title": "Mermaid to Excalidraw",
+    "title": "Mermaid to SpringDraw",
     "button": "Insert",
-    "description": "<flowchartLink>Flowcharts</flowchartLink>, <sequenceLink>Sequence</sequenceLink>, <classLink>Class</classLink>, <stateLink>State</stateLink> and <erdLink>Entity Relationship</erdLink> diagrams, <ganttLink>Gantt charts</ganttLink>, <quadrantLink>Quadrant charts</quadrantLink> and <timelineLink>Timelines</timelineLink> are converted to Excalidraw elements. Other types are inserted as an image.",
+    "description": "Flowcharts, Sequence, Class, State and Entity Relationship diagrams, Gantt charts, Quadrant charts and Timelines are converted to SpringDraw elements. Other types are inserted as an image.",
+    "templates": {
+      "label": "Default templates",
+      "flowchart": "Flowchart",
+      "sequence": "Sequence",
+      "class": "Class",
+      "state": "State",
+      "er": "ER diagram",
+      "gantt": "Gantt",
+      "quadrant": "Quadrant",
+      "timeline": "Timeline"
+    },
     "syntax": "Mermaid Syntax",
     "preview": "Preview",
     "label": "Mermaid",
